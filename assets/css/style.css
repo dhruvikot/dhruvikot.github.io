@@ -1607,6 +1607,27 @@ main {
   line-height: 1.6;
 }
 
+.project .project-text {
+  color: #d9d4e3;
+}
+
+.project .project-meta .project-category {
+  color: #b9b0c9;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.project .project-tech {
+  margin-top: 12px;
+  color: #b9b0c9;
+}
+
+.project .project-link {
+  margin-top: 12px;
+  color: #ffffff;
+  font-weight: var(--fw-500);
+}
+
 
 
 

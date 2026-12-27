@@ -84,7 +84,7 @@
             <div class="contact-info">
               <p class="contact-title">Location</p>
 
-              <address>California, USA</address>
+              <address>Houston, TX</address>
             </div>
 
           </li>
@@ -212,12 +212,12 @@
 
         <section class="about-text">
           <p>
-            I’m a Senior Full Stack Developer currently pursuing my MS in Computer Science at Santa Clara University, with over seven years of experience designing and scaling enterprise-level solutions
+            I’m a Senior Full Stack Developer with an MS in Computer Science from Santa Clara University and over seven years of experience designing and scaling enterprise-level solutions
           </p>
 
           <p>I specialize in developing high-performance SaaS products and e-commerce platforms, with expertise across Shopify, BigCommerce, Thinkific, and SquareSpace. My technical leadership has resulted in 50% reduction in manual processes, 70% accurate AI predictions for dynamic pricing, and 2x revenue increases for clients through intelligent automation solutions.</p>
           
-          <p>What drives me is the challenge of turning complex problems into elegant systems. I enjoy leading teams in Agile environments, mentoring developers, and pushing the boundaries of what technology can achieve. As I continue my graduate studies, I'm focused on opportunities to shape impactful products, drive innovation, and build systems that truly scale</p>
+          <p>What drives me is the challenge of turning complex problems into elegant systems. I enjoy leading teams in Agile environments, mentoring developers, and pushing the boundaries of what technology can achieve. I'm focused on opportunities to shape impactful products, drive innovation, and build systems that truly scale</p>
           
         </section>
 
@@ -295,10 +295,8 @@
               </a>
             </li>
             <li class="clients-item">
-              <a href="https://www.promounttechnologies.com/">
-                <img src="./assets/images/Promount_Logo.png" alt="Promount Technologies logo" style="width: 120px; height: 100px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <!-- <div style="display: none; width: 60px; height: 40px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #333;">Promount</div> -->
-              </a>
+              <img src="./assets/images/Promount_Logo.png" alt="Promount Technologies logo" style="width: 120px; height: 100px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+              <!-- <div style="display: none; width: 60px; height: 40px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #333;">Promount</div> -->
             </li>
             <li class="clients-item">
               <a href="https://www.scu.edu/careercenter/">
@@ -732,23 +730,12 @@
 
         <section class="contact-form-section">
           <h3 class="h3 contact-form-title tt">Get In Touch</h3>
-          <p class="contact-form-subtitle">Have a project in mind or want to collaborate? I'd love to hear from you!</p>
+          <p class="contact-form-subtitle">Hiring for a role or have a project in mind? Email me, I'd love to hear from you!</p>
 
-          <form class="contact-form" data-form>
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Your Name" required data-form-input>
-              <input type="email" name="email" class="form-input" placeholder="Your Email" required data-form-input>
-            </div>
-
-            <input type="text" name="subject" class="form-input" placeholder="Subject" required data-form-input>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="button" onclick="sendContactMessage()">
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-          </form>
+          <a class="form-btn" href="mailto:dhruvikothari1214@gmail.com" style="text-transform: none; margin: 0 auto;">
+            <ion-icon name="mail-outline"></ion-icon>
+            <span>dhruvikothari1214@gmail.com</span>
+          </a>
         </section>
 
       </article>
@@ -830,8 +817,6 @@
 
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-  <script src="https://smtpjs.com/v3/smtp.js"></script>
-  <script src="./config.js"></script>
 
    <script>
      function switchPage(pageName) {
@@ -855,76 +840,6 @@
        window.scrollTo(0, 0);
      }
 
-     function sendContactMessage() {
-       // Debug: Check if config is loaded
-       console.log('GMAIL_CONFIG:', GMAIL_CONFIG);
-       
-       // Check if Email object is available
-       if (typeof Email === 'undefined') {
-         alert('Email service not loaded. Please refresh the page and try again.');
-         return;
-       }
-       
-       // Get form elements directly by name
-       const name = document.querySelector('input[name="fullname"]').value;
-       const email = document.querySelector('input[name="email"]').value;
-       const subject = document.querySelector('input[name="subject"]').value;
-       const message = document.querySelector('textarea[name="message"]').value;
-       
-       // Validate all fields
-       if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
-         alert('Please fill in all required fields.');
-         return;
-       }
-       
-       // Validate email format
-       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-       if (!emailRegex.test(email)) {
-         alert('Please enter a valid email address.');
-         return;
-       }
-       
-       // Show loading state
-       const submitBtn = document.querySelector('.form-btn');
-       const originalText = submitBtn.innerHTML;
-       submitBtn.innerHTML = '<ion-icon name="hourglass-outline"></ion-icon><span>Sending...</span>';
-       submitBtn.disabled = true;
-       
-       console.log('Attempting to send email...');
-       
-       // Send email using SMTP.js
-       Email.send({
-         Host: "smtp.gmail.com",
-         Username: GMAIL_CONFIG.username,
-         Password: GMAIL_CONFIG.appPassword,
-         To: GMAIL_CONFIG.username,
-         From: GMAIL_CONFIG.username,
-         Subject: `Portfolio Contact: ${subject}`,
-         Body: `
-           <h3>New Contact Form Submission</h3>
-           <p><strong>Name:</strong> ${name}</p>
-           <p><strong>Email:</strong> ${email}</p>
-           <p><strong>Subject:</strong> ${subject}</p>
-           <p><strong>Message:</strong></p>
-           <p>${message.replace(/\n/g, '<br>')}</p>
-         `
-       }).then(function (response) {
-         console.log('Email response:', response);
-         if (response === 'OK') {
-           alert('Thank you for your message! I\'ll get back to you soon.');
-           document.querySelector('.contact-form').reset();
-         } else {
-           alert('Sorry, there was an error sending your message. Response: ' + response + '. Please try again or contact me directly at dhruvikothari1214@gmail.com');
-         }
-       }).catch(function (error) {
-         console.error('Email error:', error);
-         alert('Sorry, there was an error sending your message. Error: ' + error.message + '. Please try again or contact me directly at dhruvikothari1214@gmail.com');
-       }).finally(function() {
-         // Reset button state
-         submitBtn.innerHTML = originalText;
-         submitBtn.disabled = false;
-       });
-     }
    </script>
 
 </body>

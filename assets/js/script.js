@@ -103,39 +103,6 @@ if (filterBtn && filterBtn.length) {
 	}
 }
 
-// // contact form variables
-// const form = document.querySelector("[data-form]");
-// const formInputs = document.querySelectorAll("[data-form-input]");
-// const formBtn = document.querySelector("[data-form-btn]");
-
-// // add event to all form input field
-// for (let i = 0; i < formInputs.length; i++) {
-// 	formInputs[i].addEventListener("input", function () {
-// 		console.log(formInputs[1].value);
-// 		// check form validation
-// 		if (form.checkValidity()) {
-// 			formBtn.removeAttribute("disabled");
-// 		} else {
-// 			formBtn.setAttribute("disabled", "");
-// 		}
-// 	});
-// }
-
-// //email sender
-// function sendEmail() {
-// 	Email.send({
-// 		Host: "smtp.gmail.com",
-// 		Username: "removed@example.com",
-// 		Password: "REMOVED",
-// 		To: formInputs[1].value,
-// 		From: "removed@example.com",
-// 		Subject: "Hey " + formInputs[0].value,
-// 		Body: "Hello, Thank you for appraoching me! First of all so glad you came accross my portfolio! And secondly; How can I help you? \n\n Dhruvi!",
-// 	}).then(function (message) {
-// 		alert("mail sent successfully");
-// 	});
-// }
-
 // page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
